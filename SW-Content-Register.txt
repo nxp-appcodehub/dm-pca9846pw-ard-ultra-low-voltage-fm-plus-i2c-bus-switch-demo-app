@@ -1,0 +1,11 @@
+NXP Software Content Register
+
+Name: dm-pca9846pw-ard-ultra-low-voltage-fm-plus-i2c-bus-switch-demo-app
+Version: 1.0
+Outgoing License: BSD-3-Clause
+License File: LICENSE.txt
+Description: This example provides CMSIS Compliant APIs to configure PCA9846PW-ARD i2c switch-repeater board for FRDM-MCXN947, FRDM-MCXA153, and FRDM-MCXC444.
+Release location: https://github.com/nxp-appcodehub/dm-pca9846pw-ard-ultra-low-voltage-fm-plus-i2c-bus-switch-demo-app
+Origin: NXP (BSD-3-Clause)
+        ARM CMSIS 6.1.0 (Apache-2.0) - https://github.com/ARM-software/CMSIS_6/releases/tag/v6.1.0
+
