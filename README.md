@@ -42,7 +42,7 @@ bus segments, eliminating the need for a bus buffer.
 #### Boards : FRDM-MCXN947, FRDM-MCXA153, FRDM-MCXC444
 #### Categories : I2C SWITCH / REPEATER
 #### Peripherals : I2C
-#### Toolchains : MCUXpresso IDE
+#### Toolchains : MCUXpresso IDE, MCUXpresso for VS Code
 ### 4. Table of Contents
 1. [Software](#step1)
 2. [Hardware](#step2)
@@ -55,6 +55,9 @@ bus segments, eliminating the need for a bus buffer.
 ## 1. Software<a name="step1"></a>
 - [IoT Sensing SDK (ISSDK) v1.8](https://nxp.com/iot-sensing-sdk) offered as middleware in MCUXpresso SDK for supported platforms
 - [MCUXpresso IDE v24.12.148](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-integrated-development-environment-ide:MCUXpresso-IDE)
+- [MCUXpresso for VS Code extension](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-for-visual-studio-code:MCUXPRESSO-VSC) v26.x or later (for FRDM-MCXN947 and FRDM-MCXA153)
+- Arm GNU Toolchain 14.2.x (install via MCUXpresso Installer)
+- LinkServer (install via MCUXpresso Installer)
 
 ## 2. Hardware<a name="step2"></a>
 - [PCA9846PW-ARD](https://www.nxp.com/products/PCA9846)
@@ -140,12 +143,20 @@ and Section 4.2.2 Table 2 [PCA9846PW-ARD Board Manual](https://www.nxp.com/docs/
 
 ## 3. PC Setup<a name="step3"></a>
 ### 3.1 Step 1: Download and Install required Software(s)
+
+**For MCUXpresso IDE:**
 - Install MCUXpresso IDE 11.9.0
 - Download and Install [MCUXpresso SDK v24.12.100 for FRDM-MCXN947](https://mcuxpresso.nxp.com/en/builder?hw=FRDM-MCXN947). Make sure to select ISSDK  middleware while building SDK.
 - Download and Install [MCUXpresso SDK v24.12.000 for FRDM-MCXA153](https://mcuxpresso.nxp.com/en/builder?hw=FRDM-MCXA153). Make sure to select ISSDK  middleware while building SDK.
 - Download and Install [MCUXpresso SDK v24.12.100 for FRDM-MCXC444](https://mcuxpresso.nxp.com/en/builder?hw=FRDM-MCXC444). Make sure to select ISSDK  middleware while building SDK.
 - Install Git v2.39.0 (for cloning and running west commands).
 - Install Putty/Teraterm for UART.
+
+**For MCUXpresso for VS Code:**
+- Install the [MCUXpresso for VS Code extension](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-for-visual-studio-code:MCUXPRESSO-VSC) (v26.x or later) in VS Code.
+- Using the MCUXpresso Installer, install the Arm GNU Toolchain 14.2.x and LinkServer.
+- Install Putty/Teraterm for UART.
+- Note: MCUXpresso for VS Code support is provided for FRDM-MCXN947 and FRDM-MCXA153.
 
 ### 3.2 Step 2: Clone the APP-CODE-HUB/dm-pca9846pw_ard-i2c-switch--application
 - Clone this repository to get the example projects:
@@ -157,6 +168,8 @@ and Section 4.2.2 Table 2 [PCA9846PW-ARD Board Manual](https://www.nxp.com/docs/
 **git config --system core.longpaths true**
 
 ### 3.3 Step 3: Build example projects
+
+**Using MCUXpresso IDE:**
 - Open MCUXpresso IDE and select a directory to create your workspace.
 - Install MCXUpresso SDK 2.14.x for FRDM-MCX947, FRDM-MCXA153, and FRDM-MCXC444 (drag and drop SDK zip into "Installed SDK" view) into MCUXpresso IDE.
 - Go to "Quickstart Panel" and click on "Import Project(s) from file system",
@@ -164,7 +177,31 @@ and Section 4.2.2 Table 2 [PCA9846PW-ARD Board Manual](https://www.nxp.com/docs/
 - Right click on project and select build to start building the project.
 - Note : By default I2C Controller operates in interrupt mode, to switch into EDMA mode Change RTE_I2C2_DMA_EN = 1 under board/RTE_Device.h
 
+**Using MCUXpresso for VS Code:**
+- Open VS Code and click the MCUXpresso icon in the left sidebar to open the extension panel.
+- You can import the project in two ways:
+  - **Locally:** clone/download this repository, then under **Projects** click **Import Project** and browse to the board example folder.
+  - **From Application Code Hub:** use the extension's **Application Code Hub** option to import this project directly.
+- Select the board example folder to import:
+  - For FRDM-MCXN947: `pca9846pw_ard_demo_app/frdmmcxn947_pca9846pw_ard`
+  - For FRDM-MCXA153: `pca9846pw_ard_demo_app/frdmmcxa153_pca9846pw_ard`
+- When prompted for a **Repository**, select **"No associated repository"**.
+- Select the **Arm GNU Toolchain 14.2.x** when prompted for a toolchain.
+- Once imported, hover over the project in the MCUXpresso Projects panel and click the **Build Project** button to build the project.
+
 ### 3.4 COMM Setup PC
+
+#### Running the demo in MCUXpresso for VS Code
+- Connect the MCU board (FRDM-MCXN947 or FRDM-MCXA153) with the PCA9846PW-ARD shield board and a USB cable to the MCU-Link port.
+- In the MCUXpresso Projects panel, hover over the imported project and click the **Debug** button.
+  - A device selector appears. Type/select the device:
+    - For FRDM-MCXA153: select **MCXA153** (or **MCXA153:FRDM-MCXA153**). No core prompt appears (single core).
+    - For FRDM-MCXN947: select **MCXN947** (or **MCXN947:FRDM-MCXN947**), then at the **"Select LinkServer core"** prompt select **cm33_core0 (primary)**.
+  - The extension builds (if needed), flashes the firmware, and starts a debug session paused at `main()`.
+  - Click **Resume (`>`)** or press **F5** to run the firmware. Use **Stop (`■`)** or **Shift+F5** to end the session.
+- Open TeraTerm/PuTTY or the VS Code Serial Monitor on the MCU-Link VCom COM port at **115200 baud, 8N1** to view the interactive menu.
+
+#### Running the demo in MCUXpresso IDE
 - User need to check COM port after connecting USB cable between Host PC and Target Board via device manager.
 
   [<img src="./images/device_manager.PNG" width="400"/>](device_manager.png)
@@ -288,7 +325,7 @@ which means 64 x 6 = 384 Writes and reads and validated all and PASSED
 [![Peripheral badge](https://img.shields.io/badge/Peripheral-I2C-yellow)](https://github.com/search?q=org%3Anxp-appcodehub+i2c+in%3Areadme&type=Repositories)
 
 <!----- Toolchains ----->
-[![Toolchain badge](https://img.shields.io/badge/Toolchain-MCUXPRESSO%20IDE-orange)](https://github.com/search?q=org%3Anxp-appcodehub+mcux+in%3Areadme&type=Repositories)
+[![Toolchain badge](https://img.shields.io/badge/Toolchain-MCUXPRESSO%20IDE-orange)](https://github.com/search?q=org%3Anxp-appcodehub+mcux+in%3Areadme&type=Repositories) [![Toolchain badge](https://img.shields.io/badge/Toolchain-MCUXPRESSO%20VS%20CODE-orange)](https://github.com/search?q=org%3Anxp-appcodehub+mcux+in%3Areadme&type=Repositories)
 
 Questions regarding the content/correctness of this example can be entered as Issues within this GitHub repository.
 
@@ -303,4 +340,5 @@ Questions regarding the content/correctness of this example can be entered as Is
 | Version | Description / Update                           | Date                        |
 |:-------:|------------------------------------------------|----------------------------:|
 | 1.0     | Initial release on Application Code Hub        | March 4<sup>th</sup> 2025 |
+| 2.0     | Added MCUXpresso for VS Code support for FRDM-MCXN947 and FRDM-MCXA153 | September 27<sup>th</sup> 2026 |
 
